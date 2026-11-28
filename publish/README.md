@@ -35,7 +35,10 @@ E1–E5 notebooks on `main` read.
 
 About 4,000 files and 1.72 TB, each submission at the version the evaluations read. Per-group documentation is published exactly as the groups
 submitted it; nothing is generated on their behalf. Small files that override or add to the
-source tree live in [`assets/`](assets/) (root dataset card, root license, Ai2 license notice).
+source tree live in [`assets/`](assets/) (root dataset card, root license). Per-group
+documentation comes from the DKRZ store like the data, so update it there and refresh `source_dir`
+(`make fetch-source`) before staging a new revision; Ai2's is maintained in the `dataset/` folder
+of [ai2cm/ACE2.1-ERA5-AIMIP](https://github.com/ai2cm/ACE2.1-ERA5-AIMIP).
 
 ## Prerequisites
 
@@ -93,7 +96,7 @@ predates a dataset card edit. `make verify` ignores it.
 
 ## Small edits after publishing
 
-Editing the dataset card or a license notice does not need the staging tree. Change the file
+Editing the root dataset card or root license does not need the staging tree. Change the file
 under [`assets/`](assets/), commit it here, and push just that file:
 
 ```bash

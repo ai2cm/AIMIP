@@ -25,8 +25,12 @@ s3_endpoint: https://s3.dkrz.cloud
 include:
   - Ai2/ACE2-1-ERA5
   - Ai2/ACE2-2-ERA5
+  # Ai2 documentation, as on the DKRZ store (maintained in ai2cm/ACE2.1-ERA5-AIMIP, dataset/).
+  # Revisions up to phase1-2026-11 carry the license as Ai2/LICENSE-DATASET, and the root
+  # dataset card names it so in two places: change those with the next revision.
   - Ai2/DATASET_CARD.md
-  - Ai2/LICENSE-DATASET
+  - Ai2/LICENSE
+  - Ai2/README.txt
   - ArchesWeather/ArchesWeather-V2
   - ArchesWeather/ArchesWeatherGen-V2
   - DLESyM/DLESyM
@@ -64,8 +68,7 @@ exclude_globs:
   - "Ai2/ACE2-2-ERA5/*/v20260908/*"
 
 # Small files placed into the staging tree at the same relative path, overriding
-# anything linked from `source_dir` (root README.md dataset card, root LICENSE.txt,
-# Ai2/README.txt license notice).
+# anything linked from `source_dir` (root README.md dataset card, root LICENSE.txt).
 assets_dir: assets
 
 # Constraints enforced by `make check`.
