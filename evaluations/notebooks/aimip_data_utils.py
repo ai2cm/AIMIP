@@ -332,6 +332,14 @@ AIMIP_EXPERIMENT_SUBMISSIONS = [
                 '19781016-20250116',  # r5
             ],
             'daily_first_15_months': '1978100{i_r_day}-19841231',
+            # the 2024 daily files end on a different day for each member
+            'daily_last_12_months': [
+                '20240101-20241228',  # r1
+                '20240101-20241229',  # r2
+                '20240101-20241230',  # r3
+                '20240101-20241231',  # r4
+                '20240101-20241231',  # r5
+            ],
         }
     ),
     ExperimentSubmission(
@@ -479,6 +487,14 @@ AIMIP_P2K_EXPERIMENT_SUBMISSIONS = [
                 '19781016-20250116',  # r5
             ],
             'daily_first_15_months': '1978100{i_r_day}-19841231',
+            # the 2024 daily files end on a different day for each member
+            'daily_last_12_months': [
+                '20240101-20241228',  # r1
+                '20240101-20241229',  # r2
+                '20240101-20241230',  # r3
+                '20240101-20241231',  # r4
+                '20240101-20241231',  # r5
+            ],
         }
     ),
     ExperimentSubmission(
@@ -587,6 +603,14 @@ AIMIP_P4K_EXPERIMENT_SUBMISSIONS = [
                 '19781016-20250116',  # r5
             ],
             'daily_first_15_months': '1978100{i_r_day}-19841231',
+            # the 2024 daily files end on a different day for each member
+            'daily_last_12_months': [
+                '20240101-20241228',  # r1
+                '20240101-20241229',  # r2
+                '20240101-20241230',  # r3
+                '20240101-20241231',  # r4
+                '20240101-20241231',  # r5
+            ],
         }
     ),
     ExperimentSubmission(
