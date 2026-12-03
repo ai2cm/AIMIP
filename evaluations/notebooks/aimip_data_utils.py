@@ -91,6 +91,11 @@ CATEGORICAL_COLORS = [
     "#999933",  # olive          (Tol muted)
 ]
 
+# Line styles for line plots, in the order of CATEGORICAL_COLORS. Colours that merge under red-green colour vision
+# deficiency (orange / vermillion / olive, and bluish green / reddish purple / wine) get different dash patterns.
+_DASHED, _DOTTED = (0, (4, 1.5)), (0, (1.5, 1))  # denser than '--' and ':', which fade at manuscript line widths
+CATEGORICAL_LINESTYLES = ['-', '-', '-', '-', '-', _DASHED, _DASHED, _DOTTED, _DOTTED]
+
 @dataclasses.dataclass
 class EvaluationVariable:
     standard_name: str
