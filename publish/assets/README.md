@@ -53,7 +53,7 @@ Notes on the table:
 - **MD-1.5 v0.9 uses `aimip-2k` and `aimip-4k`** as experiment IDs, without the `p` the other submissions use. Code that globs across submissions has to allow for both spellings.
 - **NeuralGCM-HRD** is the same model as NeuralGCM with outputs downscaled to a 1° grid. The submitting group recommends NeuralGCM for comparisons involving pressure-level wind and precipitation.
 - **DLESyM** was trained on 1983–2016 and so saw some of the AIMIP holdout period during training. Only a small subset of variables is available; pressure-level output, as submitted, is `ta` at 850 hPa and `zg` at 250, 500 and 1000 hPa.
-- Per-submission documentation, where the group provided it, is published alongside the data (for example `Ai2/DATASET_CARD.md`, `Ai2/LICENSE-DATASET`, `NVIDIA/README.md`, `NVIDIA/data-card.md`).
+- Per-submission documentation, where the group provided it, is published alongside the data (for example `Ai2/DATASET_CARD.md`, `Ai2/LICENSE`, `NVIDIA/README.md`, `NVIDIA/data-card.md`).
 
 ### Reference data
 
@@ -91,7 +91,7 @@ Each scenario is typically run five times, with members labelled `r1i1p1f1` thro
 ### Output frequencies
 
 - **`Amon`** (monthly means): the full simulation period, October 1978 – December 2024. ArchesWeather submissions extend one month further, through January 2025.
-- **`day`** (daily means): two sub-periods only — October 1978 – December 1979 (spinup assessment) and January – December 2024 (out-of-sample testing). DLESyM instead submitted continuous daily output from 1978 to 1984.
+- **`day`** (daily means): two sub-periods only — October 1978 – December 1979 (spinup assessment) and January – December 2024 (out-of-sample testing). DLESyM's first daily period instead runs continuously from 1978 to 1984, and its 2024 files end between 28 and 31 December, depending on the member.
 
 ## File organization
 
@@ -163,13 +163,18 @@ The AIMIP evaluation code fills missing realizations with NaN and continues, so 
 
 ## Provenance
 
-Snapshot of the AIMIP archive hosted by DKRZ at `s3://ai-mip`, taken 2026-03-31, plus the DLESyM `v20260406` resubmission from April 2026, ACE2.2-ERA5 `v20261107`, added in November 2026, and the license and documentation files. It is published here as a citable, immutable revision of the Phase 1 submissions for the evaluation paper. Each submission is included at the version the evaluations read; the ERA5 reference data were replaced in October 2026 (see below).
+Snapshot of the AIMIP archive hosted by DKRZ at `s3://ai-mip`, taken 2026-03-31, plus the DLESyM `v20260406` resubmission from April 2026, ACE2.2-ERA5 `v20261107`, added in November 2026, DLESyM's daily output for 2024, added in December 2026, and the license and documentation files. It is published here as a citable, immutable revision of the Phase 1 submissions for the evaluation paper. Each submission is included at the version the evaluations read; the ERA5 reference data were replaced in October 2026 (see below).
 
-### Changes since `phase1-2026-10`
+### Changes since `phase1-2026-11`
+
+- **DLESyM daily output for 2024 added:** 60 files (three experiments, five members, `pr`, `tas`, `ta` and `zg`), in the existing `v20260406` folders.
+- **Ai2 documentation updated:** `Ai2/DATASET_CARD.md` now covers ACE2.2-ERA5 as well as ACE2.1-ERA5, and the license file `Ai2/LICENSE-DATASET` is renamed `Ai2/LICENSE`.
+
+Nothing else changed. The earlier revisions, tagged `phase1-2026-09`, `phase1-2026-10` and `phase1-2026-11`, remain available unchanged.
+
+### Changes from `phase1-2026-10` to `phase1-2026-11`
 
 - **ACE2.2-ERA5 added** (`Ai2/ACE2-2-ERA5`, version `v20261107`): 720 files, with the same experiments, number of members and output frequencies as ACE2.1-ERA5. Nothing else changed.
-
-The earlier revisions, tagged `phase1-2026-09` and `phase1-2026-10`, remain available unchanged.
 
 ### Changes from `phase1-2026-09` to `phase1-2026-10`
 
@@ -180,7 +185,7 @@ The earlier revisions, tagged `phase1-2026-09` and `phase1-2026-10`, remain avai
 
 ## License
 
-All submission files are copyright of their respective institutions, organisations, or companies and are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see `LICENSE.txt` at the root. Individual submission folders may add guidelines consistent with CC BY 4.0, for example `Ai2/LICENSE-DATASET` and `NVIDIA/data-card.md`.
+All submission files are copyright of their respective institutions, organisations, or companies and are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see `LICENSE.txt` at the root. Individual submission folders may add guidelines consistent with CC BY 4.0, for example `Ai2/LICENSE` and `NVIDIA/data-card.md`.
 
 The ERA5 reference data is derived from ECMWF ERA5 reanalysis and is subject to the [Copernicus licence](https://apps.ecmwf.int/datasets/licences/copernicus/); credit ECMWF and the Copernicus Climate Change Service.
 

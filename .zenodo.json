@@ -1,0 +1,30 @@
+{
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Henn, Brian",
+      "affiliation": "Allen Institute for Artificial Intelligence",
+      "orcid": "0000-0001-6384-2051"
+    },
+    {
+      "name": "Bretherton, Christopher",
+      "affiliation": "Allen Institute for Artificial Intelligence",
+      "orcid": "0000-0002-6712-8856"
+    },
+    {
+      "name": "Koldunov, Nikolay V.",
+      "affiliation": "Alfred-Wegener-Institut Helmholtz-Zentrum für Polar- und Meeresforschung",
+      "orcid": "0000-0002-3365-8146"
+    },
+    {
+      "name": "Watt-Meyer, Oliver",
+      "affiliation": "Allen Institute for Artificial Intelligence",
+      "orcid": "0000-0001-8419-1526"
+    },
+    {
+      "name": "Gier, Bettina",
+      "affiliation": "University of Bremen"
+    }
+  ]
+}

@@ -26,8 +26,7 @@ include:
   - Ai2/ACE2-1-ERA5
   - Ai2/ACE2-2-ERA5
   # Ai2 documentation, as on the DKRZ store (maintained in ai2cm/ACE2.1-ERA5-AIMIP, dataset/).
-  # Revisions up to phase1-2026-11 carry the license as Ai2/LICENSE-DATASET, and the root
-  # dataset card names it so in two places: change those with the next revision.
+  # Revisions up to phase1-2026-11 carry the license as Ai2/LICENSE-DATASET.
   - Ai2/DATASET_CARD.md
   - Ai2/LICENSE
   - Ai2/README.txt

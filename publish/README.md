@@ -33,7 +33,7 @@ E1–E5 notebooks on `main` read.
 | ERA5 1° monthly and daily reference data (`ERA5/mon_1deg_dkrz_v3`, `ERA5/day_1deg_arco`) | superseded versions: NeuralGCM and NeuralGCM-HRD `v202512*`, DLESyM `v20250825`, MD-1p5 `v20251214`, cBottle-1-3 `v20260120` and `v20260217`, ERA5 `mon_1deg` and `day_1deg` (all in `phase1-2026-09`) |
 | root `LICENSE.txt` and `README.md` (dataset card) | |
 
-About 4,000 files and 1.72 TB, each submission at the version the evaluations read. Per-group documentation is published exactly as the groups
+About 4,060 files and 1.73 TB, each submission at the version the evaluations read. Per-group documentation is published exactly as the groups
 submitted it; nothing is generated on their behalf. Small files that override or add to the
 source tree live in [`assets/`](assets/) (root dataset card, root license). Per-group
 documentation comes from the DKRZ store like the data, so update it there and refresh `source_dir`
@@ -59,8 +59,8 @@ make test-env       # imports + `hf auth whoami`
 make fetch-source   # optional: materialize source_dir from DKRZ
 make stage-dry      # print the plan: files and GB per submission
 make stage          # hard-link source files + copy assets into staging_dir
-make check          # scope rules and expected totals (seconds); must print CHECK OK
 make manifest       # sha256 of every staged file, 8 workers (~25 min) -> publish/MANIFEST.sha256
+make check          # scope rules, expected totals, staged tree vs. manifest (seconds); must print CHECK OK
 make create-repo    # private dataset repo
 make probe          # 8.3 GB timing upload (ERA5/day_1deg_arco); note the MB/s before continuing
 make upload         # runs `check`, then uploads; resumable, rerun after an interruption
@@ -72,9 +72,9 @@ make tag TAG=phase1-YYYY-MM
 Then generate the DOI in the dataset's **Settings → DOI** page (UI only), and commit
 `MANIFEST.sha256` as the record of what that revision contains.
 
-Run `make manifest` and `make upload` under `nohup` or `tmux`. `make manifest` does not block
-anything else: it only reads the staging tree, so it can run before or during the upload, though
-running it during the upload makes both contend for disk.
+Run `make manifest` and `make upload` under `nohup` or `tmux`. Regenerate the manifest before
+uploading a new revision: `make upload` runs `make check` first, which fails while
+`MANIFEST.sha256` still describes the previous revision.
 
 ### Why the manifest
 
