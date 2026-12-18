@@ -1,5 +1,13 @@
 # AIMIP Phase 1 Specification
 
+**AIMIP Phase 1 results and data**
+
+* Paper: Henn et al. (2026), *AIMIP Phase 1: systematic evaluations of AI weather and climate models*, [arXiv:2605.06944](https://arxiv.org/abs/2605.06944)
+* Model output: the full archive on the DKRZ S3 store, and the evaluated subset as a citable snapshot on Hugging Face, [`allenai/aimip-phase1-submissions`](https://huggingface.co/datasets/allenai/aimip-phase1-submissions) (DOI [10.57967/hf/12093](https://doi.org/10.57967/hf/12093)). See [Data](evaluations/README.md#data) for access.
+* Submissions: the nine submitted models are listed in [SUBMISSIONS.md](SUBMISSIONS.md)
+* Evaluation code: notebooks for the E1–E5 metrics in [evaluations/](evaluations/), archived on Zenodo (DOI [10.5281/zenodo.20072877](https://doi.org/10.5281/zenodo.20072877), all versions)
+* Publications using AIMIP Phase 1 output: [PUBLICATIONS.md](PUBLICATIONS.md)
+
 Chris Bretherton ([christopherb@allenai.org](mailto:christopherb@allenai.org)), Allen Institute for Artificial Intelligence (Ai2)
 
 Interested in participating?  Email me or Brian Henn ([brianhenn@allenai.org](mailto:brianhenn@allenai.org)) to join our AIMIP Google Group ([ai-mip@googlegroups.com](mailto:ai-mip@googlegroups.com)).
@@ -41,8 +49,14 @@ V6: Mar. 26, 2026:
 
 V7: May 13, 2026: 
 
-* The AIMIP Phase 1 manuscript is now [available on arXix](https://arxiv.org/abs/2605.06944).
+* The AIMIP Phase 1 manuscript is now [available on arXiv](https://arxiv.org/abs/2605.06944).
 * Information on how to access the Phase 1 dataset is available [here](evaluations/README.md#data). The evaluated subset is published as a citable snapshot on Hugging Face, [`allenai/aimip-phase1-submissions`](https://huggingface.co/datasets/allenai/aimip-phase1-submissions) (DOI [10.57967/hf/12093](https://doi.org/10.57967/hf/12093)).
+
+V8: Dec. 8, 2026:
+
+* Added a summary of the Phase 1 paper, dataset and evaluation code at the top of this README.
+* The Hugging Face snapshot now includes a ninth submission, ACE2.2-ERA5, and DLESyM's daily output for 2024 (revision `phase1-2026-12`).
+* Added [PUBLICATIONS.md](PUBLICATIONS.md), a list of papers and preprints that use AIMIP Phase 1 output. Three independent studies have been posted so far.
 
 **Goals of AIMIP Phase 1 (AIMIP-1)**
 
