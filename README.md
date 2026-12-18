@@ -3,8 +3,9 @@
 **AIMIP Phase 1 results and data**
 
 * Paper: Henn et al. (2026), *AIMIP Phase 1: systematic evaluations of AI weather and climate models*, [arXiv:2605.06944](https://arxiv.org/abs/2605.06944)
-* Model output: the full archive on the DKRZ S3 store, and the evaluated subset as a citable snapshot on Hugging Face, [`allenai/aimip-phase1-submissions`](https://huggingface.co/datasets/allenai/aimip-phase1-submissions) (DOI [10.57967/hf/12093](https://doi.org/10.57967/hf/12093)). See [Data](evaluations/README.md#data) for access.
-* Submissions: the nine submitted models are listed in [SUBMISSIONS.md](SUBMISSIONS.md)
+* Model output: the full archive on the DKRZ S3 store, and the evaluated subset as a citable snapshot on Hugging Face, [`allenai/aimip-phase1-submissions`](https://huggingface.co/datasets/allenai/aimip-phase1-submissions) (DOI [10.57967/hf/12093](https://doi.org/10.57967/hf/12093)). See [Data](evaluations/README.md#data) for access. Sonny-ENS, submitted after the snapshot, is on the DKRZ store only.
+* Submissions: the ten submitted models are listed in [SUBMISSIONS.md](SUBMISSIONS.md)
+* Results for all submitted models: one figure per evaluation in the [results summary](evaluations/README.md#results-summary)
 * Evaluation code: notebooks for the E1–E5 metrics in [evaluations/](evaluations/), archived on Zenodo (DOI [10.5281/zenodo.20072877](https://doi.org/10.5281/zenodo.20072877), all versions)
 * Publications using AIMIP Phase 1 output: [PUBLICATIONS.md](PUBLICATIONS.md)
 
@@ -57,6 +58,11 @@ V8: Dec. 8, 2026:
 * Added a summary of the Phase 1 paper, dataset and evaluation code at the top of this README.
 * The Hugging Face snapshot now includes a ninth submission, ACE2.2-ERA5, and DLESyM's daily output for 2024 (revision `phase1-2026-12`).
 * Added [PUBLICATIONS.md](PUBLICATIONS.md), a list of papers and preprints that use AIMIP Phase 1 output. Three independent studies have been posted so far.
+
+V9: Dec. 18, 2026:
+
+* Added a tenth submission, Sonny-ENS (Korea National Open University), to [SUBMISSIONS.md](SUBMISSIONS.md) and to the E1–E5 evaluations. Its output is on the DKRZ store and not yet in the Hugging Face snapshot.
+* Added a [results summary](evaluations/README.md#results-summary) to the evaluations page: one figure per evaluation, covering every submitted model, including those not in the paper.
 
 **Goals of AIMIP Phase 1 (AIMIP-1)**
 

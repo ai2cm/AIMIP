@@ -1,7 +1,7 @@
 # Reproducing the AIMIP-1 manuscript figures
 
 This directory ships the **minimal pre-processed data** needed to regenerate every figure in the
-AIMIP-1 manuscript, in `notebooks/cached/` (~140 MB, 26 files), together with the evaluation code. It is
+AIMIP-1 manuscript, in `notebooks/cached/` (~177 MB, 27 files), together with the evaluation code. It is
 self-contained: **no raw model output or ERA5 download is required.** These files are committed to the
 repository, so a tagged GitHub release — and the Zenodo archive created from it — carries the data
 automatically.
@@ -25,7 +25,7 @@ run just:
 
 You can **skip** the **Data loading & processing** section and the **Supplementary diagnostics** cells —
 they read the full (~1.7 TB) raw dataset. Each notebook's top markdown cell repeats these instructions.
-Figures are written to `notebooks/figures/manuscript_figures/`. Each manuscript and appendix figure is also saved as a small 100 dpi preview in `notebooks/figures/previews/`. The previews are tracked in git, unlike the full-resolution PNG and PDF files, so a pull request that changes a figure shows the change in GitHub's image diff.
+Figures are written to `notebooks/figures/manuscript_figures/`. Each manuscript and appendix figure is also saved as a small 100 dpi preview in `notebooks/figures/previews/`. The previews are tracked in git, unlike the full-resolution PNG and PDF files, so a pull request that changes a figure shows the change in GitHub's image diff. The five figures in the [results summary](README.md#results-summary) are also saved as larger copies on a white background in `notebooks/figures/summary/`, which is tracked as well.
 
 ## What the cache contains
 

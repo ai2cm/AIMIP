@@ -1,6 +1,8 @@
 *.png
 # small figure previews are tracked, so pull requests show figure changes in GitHub's image diff
 !figures/previews/*.png
+# larger white-background copies of the figures shown in ../README.md
+!figures/summary/*.png
 *.eps
 *.pdf
 .ipynb_checkpoints

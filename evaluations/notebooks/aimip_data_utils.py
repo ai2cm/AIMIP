@@ -40,6 +40,7 @@ NEURAL_GCM_FILE_TEMPLATE = 'r{i_r}i1p1f1/{table}/{varname}/{grid}/{label}/{varna
 NEURAL_GCM_HRD_FILE_TEMPLATE = 'r{i_r}i1p1f1/{table}/{varname}/{grid}/{label}/{varname}_{table}_NeuralGCM-HRD_{experiment_name}_r{i_r}i1p1f1_{grid}_{time_period}.nc'
 CBOTTLE_FILE_TEMPLATE = 'r1i1p{i_r}f1/{table}/{varname}/{grid}/{label}/{varname}_{table}_cBottle-1-3_{experiment_name}_r1i1p{i_r}f1_{grid}_{time_period}.nc'
 MD_FILE_TEMPLATE = 'r{i_r}i1p1f1/{table}/{varname}/{grid}/{label}/{varname}_{table}_MD-1p5_{experiment_name}_r{i_r}i1p1f1_{grid}_{time_period}.nc'
+SONNY_ENS_FILE_TEMPLATE = 'r{i_r}i1p1f1/{table}/{varname}/{grid}/{label}/{varname}_{table}_Sonny-ENS_{experiment_name}_r{i_r}i1p1f1_{grid}_{time_period}.nc'
 # DKRZ's ESMValTool files, as published: {label} is the product and table, which differ for pr and dewpoint
 ERA5_FILE_TEMLATE = 'mon_1deg_dkrz_v3/native6_ERA5_{label}_{varname}_1978-2024.nc'
 GFDL_CM4_AMIP_ZARR_TEMPLATE = 'gs://cmip6/CMIP6/CMIP/NOAA-GFDL/GFDL-CM4/amip/r1i1p1f1/Amon/{varname}/gr1/v20180701'
@@ -75,6 +76,9 @@ FILE_TEMPLATES = {
     'MD-1.5 v0.9-aimip': MD_FILE_TEMPLATE,
     'MD-1.5 v0.9-aimip-2k': MD_FILE_TEMPLATE,
     'MD-1.5 v0.9-aimip-4k': MD_FILE_TEMPLATE,
+    'Sonny-ENS-aimip': SONNY_ENS_FILE_TEMPLATE,
+    'Sonny-ENS-aimip-p2k': SONNY_ENS_FILE_TEMPLATE,
+    'Sonny-ENS-aimip-p4k': SONNY_ENS_FILE_TEMPLATE,
     'ERA5': ERA5_FILE_TEMLATE,
 }
 
@@ -88,13 +92,14 @@ CATEGORICAL_COLORS = [
     "#D55E00",  # vermillion     (Okabe-Ito)
     "#CC79A7",  # reddish purple (Okabe-Ito)
     "#882255",  # wine           (Tol muted)
+    "#9900FF",  # violet, Sonny-ENS: placed ninth, its position in every figure, so GFDL-CM4 keeps olive
     "#999933",  # olive          (Tol muted)
 ]
 
 # Line styles for line plots, in the order of CATEGORICAL_COLORS. Colours that merge under red-green colour vision
 # deficiency (orange / vermillion / olive, and bluish green / reddish purple / wine) get different dash patterns.
-_DASHED, _DOTTED = (0, (4, 1.5)), (0, (1.5, 1))  # denser than '--' and ':', which fade at manuscript line widths
-CATEGORICAL_LINESTYLES = ['-', '-', '-', '-', '-', _DASHED, _DASHED, _DOTTED, _DOTTED]
+_DASHED, _DOTTED, _DASHDOT = (0, (4, 1.5)), (0, (1.5, 1)), (0, (4, 1.5, 1.5, 1.5))  # denser than '--', ':' and '-.', which fade at manuscript line widths
+CATEGORICAL_LINESTYLES = ['-', '-', '-', '-', '-', _DASHED, _DASHED, _DOTTED, _DASHDOT, _DOTTED]
 
 @dataclasses.dataclass
 class EvaluationVariable:
@@ -399,6 +404,12 @@ AIMIP_EXPERIMENT_SUBMISSIONS = [
         },
         fix_zg=True,
     ),
+    ExperimentSubmission(
+        model_name='Sonny-ENS',
+        submission_dir='KNOU/Sonny-ENS',
+        experiment_name='aimip',
+        label='v20261209',
+    ),
 ]
 
 ERA5_1DEG = ExperimentSubmission(
@@ -524,6 +535,12 @@ AIMIP_P2K_EXPERIMENT_SUBMISSIONS = [
         label='v20260304',
         fix_zg=True,
     ),
+    ExperimentSubmission(
+        model_name='Sonny-ENS',
+        submission_dir='KNOU/Sonny-ENS',
+        experiment_name='aimip-p2k',
+        label='v20261209',
+    ),
 ]
 
 AIMIP_P4K_EXPERIMENT_SUBMISSIONS = [
@@ -639,6 +656,12 @@ AIMIP_P4K_EXPERIMENT_SUBMISSIONS = [
         experiment_name='aimip-p4k',
         label='v20260304',
         fix_zg=True,
+    ),
+    ExperimentSubmission(
+        model_name='Sonny-ENS',
+        submission_dir='KNOU/Sonny-ENS',
+        experiment_name='aimip-p4k',
+        label='v20261209',
     ),
 ]
 

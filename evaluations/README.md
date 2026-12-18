@@ -2,6 +2,42 @@
 
 Jupyter notebooks for evaluating AIMIP model submissions against ERA5 reanalysis data. Notebooks read from local data files that must be downloaded in advance (see **Data** below).
 
+## Results summary
+
+One figure per evaluation, covering every model in [SUBMISSIONS.md](../SUBMISSIONS.md). The notebooks regenerate them whenever a submission is added, so they can include models that are not in the paper ([arXiv:2605.06944](https://arxiv.org/abs/2605.06944)). All comparisons are against ERA5 on a common 1° grid; the training period is 1979–2014 and the test period 2015–2024. GFDL-CM4 is a physics-based reference model.
+
+### E1: time-mean biases
+
+![Global root-mean-square bias of time-mean fields by model, for the training and test periods](notebooks/figures/summary/rmsb_1deg_bar_surface_and_plev.png)
+
+Global area-weighted root-mean-square bias of time-mean fields. Bars are ensemble medians and error bars ensemble ranges; a missing bar means the model did not submit that variable.
+
+### E2: trends
+
+![Trends of global- and annual-mean variables by model, for the training and test periods](notebooks/figures/summary/trend_bar_surface_and_plev.png)
+
+Trends of global- and annual-mean variables. The wide grey bar behind each group is ERA5. Dots mark training-period trends that differ significantly from ERA5's. Panel (d) shows surface pressure for the models that did not submit sea level pressure.
+
+### E3: ENSO response
+
+![Global root-mean-square error of ENSO regression coefficients by model](notebooks/figures/summary/app_enso_coeff_rmse_bar.png)
+
+Global area-weighted root-mean-square error of the coefficients from regressing each variable's monthly values on the Niño3.4 index, against the same coefficients in ERA5.
+
+### E4: daily variability
+
+![Tails of the distributions of daily precipitation and daily 2 m temperature anomalies by model](notebooks/figures/summary/daily_distributions_1deg_tails_pr_tas.png)
+
+Tails of the distributions of daily precipitation (top) and of daily 2 m air temperature anomalies from the monthly mean (bottom), in the tropics (30°S–30°N) and the extratropics, for 1979 and 2024. Lines are ensemble means and shading the member range; dashed vertical lines mark ERA5 percentiles.
+
+### E5: response to warmer sea surface temperatures
+
+![Maps of the time-mean 2 m temperature and precipitation responses to +2 K and +4 K sea surface temperatures](notebooks/figures/summary/perturbation_response_map_tas_pr.png)
+
+Time-mean response of 2 m air temperature and precipitation to uniform +2 K and +4 K sea surface temperature perturbations. ERA5 has no counterpart for this experiment; GFDL-CM4, which ran only +4 K, is the physics-based comparison.
+
+The notebooks listed under [Notebooks](#notebooks) produce these and the other figures.
+
 ## Data
 
 Notebooks require local copies of AIMIP model submissions and ERA5 reference data. These can be downloaded from either of two sources, described under [Downloading data](#downloading-data) below: the DKRZ S3 store, which holds the complete archive, or the Hugging Face dataset, a citable snapshot of the subset these notebooks read.
@@ -78,11 +114,18 @@ Downloads resume if interrupted: rerun the same command and completed files are 
 
 This snapshot is citable as **DOI [10.57967/hf/12093](https://doi.org/10.57967/hf/12093)** (revision `phase1-2026-12`). It is the submission data the evaluations use, each submission at the version they read, plus the 1° ERA5 reference data. It deliberately omits the MPI-ESM1-2-LR formatting template, the native-resolution `ERA5/mon` collection, `GPCP-SG` and superseded submission versions, none of which the E1–E5 notebooks read; take those from DKRZ if you need them. Its dataset card documents the per-submission grids, variables and known gaps, and what changed between revisions.
 
+**Sonny-ENS is not in this snapshot.** It was submitted after revision `phase1-2026-12`, and the notebooks and their caches now include it. Until a new revision is published, sync it from DKRZ (450 files, about 115 GB):
+
+```bash
+aws s3 sync s3://ai-mip/KNOU/Sonny-ENS/ ./local_data/KNOU/Sonny-ENS/ \
+    --endpoint-url https://s3.dkrz.cloud --no-sign-request
+```
+
 Two earlier revisions remain available. `phase1-2026-10` (DOI [10.57967/hf/11385](https://doi.org/10.57967/hf/11385)) is the same as the current one without ACE2.2-ERA5. `phase1-2026-09` (DOI [10.57967/hf/10490](https://doi.org/10.57967/hf/10490)) is the one behind the first version of the preprint. It holds the earlier ERA5 reference files, which the current notebooks no longer read.
 
 ### Starting from DKRZ
 
-The Hugging Face snapshot already is what the notebooks read. If you sync from DKRZ instead, six things need attention. Checked against DKRZ on 2026-10-28.
+The Hugging Face snapshot already is what the notebooks read, apart from Sonny-ENS (above). If you sync from DKRZ instead, six things need attention. Checked against DKRZ on 2026-10-28.
 
 - **Some files the evaluation config expects under `v20260304` are published on DKRZ only under `v20260305`.** This affects 82 NeuralGCM and NeuralGCM-HRD files: 76 monthly, mostly `ps`, `tas`, `tdas` and `ts` for the `+2K` and `+4K` experiments, and six NeuralGCM-HRD daily `pr`. Synced as-is they simply will not be found, and the loader substitutes NaN.
 - **Three monthly NeuralGCM-HRD files are truncated under `v20260304`**: `aimip` r1 `ua`, `aimip` r2 `tas`, and `aimip-p4k` r3 `pr`. DKRZ publishes the intact copies under `v20260312`; one was checked byte-for-byte against the snapshot and matches. The same pattern affects one daily file under `v20260309`.
@@ -99,6 +142,7 @@ local_data/
 ├── ArchesWeather/
 ├── DLESyM/
 ├── Google/
+├── KNOU/
 ├── NVIDIA/
 ├── UMD-PARETO/
 └── ERA5/
